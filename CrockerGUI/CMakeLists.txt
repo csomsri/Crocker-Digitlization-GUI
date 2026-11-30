@@ -5,7 +5,7 @@ if(POLICY CMP0141)
 endif()
 set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>")
 
-project(CrockerGUI LANGUAGES C CXX CUDA)
+project(CrockerGUI LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -21,13 +21,12 @@ find_package(CUDAToolkit)
 
 if(CUDAToolkit_FOUND)
     message(STATUS "CUDA Toolkit found. Enabling GPU acceleration.")
-    # Enable the CUDA compiler for this project
     enable_language(CUDA)
-    target_compile_definitions(CrockerGUI PRIVATE CROCKER_USE_CUDA)
-    target_sources(CrockerGUI PRIVATE 
+    target_compile_definitions(crocker_engine PRIVATE CROCKER_USE_CUDA)
+    target_sources(crocker_engine PRIVATE 
         source/Engine/Visualization/Cuda/BarChart.cu
     )
-    target_link_libraries(CrockerGUI PRIVATE CUDA::cudart)
+    target_link_libraries(crocker_engine PRIVATE CUDA::cudart)
 else()
     message(STATUS "CUDA Toolkit NOT found. Building CPU-only fallback.")
 endif()
